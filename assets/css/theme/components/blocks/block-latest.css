@@ -1,12 +1,12 @@
 /* theme/components/blocks/block-latest.css */
 /*
- * Latest, list layout: one row per page between hairlines, title in the
+ * Latest and selected, list layout: one row per page between hairlines, title in the
  * heading font, an arrow at the end that moves on hover. The whole row is
  * the link, its text stays the accessible name (the arrow is hidden from
  * assistive technologies with the alt text of `content`).
  */
 @layer components {
-  .block-latest.block-list {
+  :is(.block-latest, .block-selected).block-list {
     .list {
       border-block-start: var(--border-width-sm) solid var(--color-border);
       margin-block: 0;
