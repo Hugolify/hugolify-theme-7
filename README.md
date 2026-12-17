@@ -10,7 +10,7 @@ This module styles **hugolify-theme-design-system** only (CSS + design tokens), 
 
 ```yml
 imports:
-  - path: github.com/hugolify/hugolify-theme-7
+  - path: github.com/hugolify/hugolify-theme-7/v2
 
   # Section modules, for instance
   - path: github.com/hugolify/hugolify-theme-posts/v2
