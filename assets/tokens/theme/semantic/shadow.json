@@ -1,0 +1,9 @@
+{
+  "shadow": {
+    "surface": {
+      "$value": "{shadow.none}",
+      "$type": "shadow",
+      "$description": "Flat surfaces: a hairline border, never a shadow."
+    }
+  }
+}

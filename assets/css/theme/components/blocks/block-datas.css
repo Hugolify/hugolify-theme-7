@@ -1,0 +1,24 @@
+/* theme/components/blocks/block-datas.css */
+/*
+ * Key figures: large Manrope value, each figure set off by a hairline on its
+ * start side. The inset sits on the item,
+ * so the value (outside .content) and the text line up.
+ */
+@layer components {
+  .block-datas {
+    --datas-value-font-size: var(--font-size-fluid-2xl);
+
+    .item {
+      --item-padding-block-end: 0;
+      --item-padding-block-start: var(--spacing-sm);
+      --item-padding-inline: 0;
+
+      border-inline-start: var(--border-width-sm) solid var(--color-border);
+      padding-inline-start: var(--spacing-md);
+    }
+
+    .value {
+      letter-spacing: var(--letter-spacing-heading);
+    }
+  }
+}

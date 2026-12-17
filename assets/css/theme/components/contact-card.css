@@ -1,0 +1,31 @@
+/* theme/components/contact-card.css */
+/*
+ * Contact card (hero of a place or a person): the card of the theme, white,
+ * hairline, square, with the accent rule on top of the highlighted comparison
+ * item. Its title reads as a label, like the footer column titles.
+ */
+@layer components {
+  .contact-card {
+    --card-border-width: var(--border-width-sm);
+    --card-color-background: var(--theme-card-color-background, var(--color-white));
+    --card-color-border: var(--color-border);
+    --card-padding-block: var(--item-padding-block-start);
+    --card-padding-inline: var(--item-padding-inline);
+
+    box-shadow: inset 0 3px 0 0 var(--color-accent-context);
+    min-inline-size: min(100%, 20rem);
+
+    .title {
+      color: var(--color-accent-context);
+      font-family: var(--font-family-text);
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-extra-bold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .contact-list li + li {
+      margin-block-start: var(--spacing-2xs);
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "header": {
+    "color": {
+      "background": {
+        "$value": "{color.white}",
+        "$type": "color"
+      }
+    }
+  }
+}

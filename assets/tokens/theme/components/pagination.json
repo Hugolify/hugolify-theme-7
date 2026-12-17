@@ -1,0 +1,12 @@
+{
+  "pagination": {
+    "item": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    }
+  }
+}

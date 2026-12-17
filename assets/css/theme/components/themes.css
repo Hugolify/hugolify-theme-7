@@ -1,0 +1,86 @@
+/* theme/components/themes.css */
+/*
+ * Themed blocks and heroes.
+ *
+ * Dark (dark, black, and the footer): the accent is too dark there, so surtitles
+ * and focus rings take its light tint (--color-accent-on-dark, from the
+ * palette), and buttons flip to white with dark text so they stay visible.
+ *
+ * Light (highlight, light, white): the design system turns surtitles grey in
+ * every themed block; on these pale backgrounds it comes back in its darker
+ * shade, --color-accent-on-light (from the palette): the default accent can
+ * fall under 4.5:1 on a tinted ground. Cards stay white,
+ * like the cards on a muted section: borderless on the tinted highlight and
+ * light backgrounds, with their hairline on white.
+ *
+ * --color-accent-context is remapped on dark (light accent), on highlight and
+ * light (dark accent) and on accent and neutral (text colour): the theme's own rules read it (latest list hover and
+ * arrows, CTA arrows, timeline, comparison, quote mark), and accent on
+ * accent, or a dark accent on a dark block, would vanish, on hover too.
+ * --color-accent itself stays: the design system's accent buttons keep their
+ * white text on it.
+ *
+ * Component tokens are set here, not only the semantic ones: a token such as
+ * --focus-color-outline: var(--color-focus) is resolved on :root, so changing
+ * --color-focus on a descendant would not reach it.
+ */
+@layer components {
+  .block-black,
+  .block-dark,
+  .hero-black,
+  .hero-dark,
+  footer[role="contentinfo"] {
+    --btn-color-background: var(--color-white);
+    --btn-color-background-hover: var(--color-brand-muted);
+    --btn-color-border: var(--color-white);
+    --btn-color-border-hover: var(--color-brand-muted);
+    --btn-color-text: var(--color-dark);
+    --btn-color-text-hover: var(--color-dark);
+    --color-brand: var(--color-white);
+    --color-brand-hover: var(--color-brand-muted);
+    --color-on-brand: var(--color-dark);
+    --color-accent-context: var(--color-accent-on-dark);
+    --focus-color-outline: var(--color-accent-on-dark);
+    --surtitle-color-text: var(--color-accent-on-dark);
+  }
+
+  .block-highlight,
+  .block-light,
+  .block-white {
+    --item-color-background: var(--color-white);
+    --item-color-border: transparent;
+    --color-accent-context: var(--color-accent-on-light);
+    --surtitle-color-text: var(--color-accent-on-light);
+    --theme-card-color-background: var(--color-white);
+  }
+
+  /* White cards on a white block: the hairline comes back, or they vanish */
+  .block-white {
+    --item-color-border: var(--color-border);
+  }
+
+  /* Every themed block: the design system gives the FAQ (details) the text
+     colour of the theme but keeps the page background, and a <pre> keeps
+     --color-background-muted: white on near-white in a dark block. Both take
+     the card veil of the theme instead. */
+  :is(.block-accent, .block-black, .block-dark, .block-highlight, .block-light, .block-neutral, .block-white) {
+    --details-color-background: var(--theme-card-color-background);
+
+    pre {
+      background-color: var(--theme-card-color-background);
+    }
+  }
+
+  /* Accent and neutral backgrounds are mid tones: the design system's muted
+     text, the text at 70% opacity, falls under 4.5:1 there, and still does at
+     90% on the card veil of an accent block (4.2:1), so muted text takes the
+     full text colour. An accent focus ring would not show either. */
+  .block-accent,
+  .block-neutral,
+  .hero-accent,
+  .hero-neutral {
+    --color-accent-context: var(--color-text);
+    --color-text-muted: var(--color-text);
+    --focus-color-outline: currentColor;
+  }
+}

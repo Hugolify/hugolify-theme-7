@@ -1,0 +1,15 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/semantic/typography.css */
+@layer tokens {
+  :root {
+    --font-family-sans: 'DM Sans', Arial, sans-serif;
+    --font-family-heading: 'Manrope', Arial, sans-serif;
+    --font-weight-control: var(--font-weight-extra-bold);
+    --font-size-heading-01: var(--font-size-fluid-2xl);
+    --font-size-heading-02: var(--font-size-fluid-xl);
+    --font-size-heading-03: var(--font-size-fluid-lg);
+    --letter-spacing-heading: -0.04em;
+    --max-width-heading: 40ch;
+  }
+}

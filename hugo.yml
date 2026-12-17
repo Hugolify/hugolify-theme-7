@@ -1,0 +1,24 @@
+module:
+  # The colours come from hugolify-theme-palettes: wine by default
+  # (params.palette below), any other palette by the site's params.palette
+  imports:
+    - path: github.com/hugolify/hugolify-theme-palettes
+  mounts:
+    - source: assets
+      target: assets
+    - source: layouts
+      target: layouts
+    - source: static
+      target: static
+
+# Params
+params:
+  # Colours: a palette of hugolify-theme-palettes. A site sets its own
+  # params.palette to change it.
+  palette: wine
+
+  # CSS
+  # No light/dark switching: the palette is the palette of the site, whatever
+  # the visitor's OS says. Keeps @uncinq/design-tokens' themes/dark.css asleep.
+  css:
+    darkmode: false

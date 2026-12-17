@@ -1,0 +1,34 @@
+/* theme/components/blocks/block-paragraph.css */
+/*
+ * Paragraph on two columns from --tablet-wide, like the block headings: the
+ * heading (surtitle + title) at the start, the text, notes and CTAs at the
+ * end. Both columns start at the top, a paragraph being long text.
+ *
+ * Only where there is room: the default container width, large and full.
+ * Medium and small blocks, and blocks aligned center or end, keep the stacked
+ * paragraph. The paragraph list (.block-paragraph-list) is not concerned.
+ */
+@layer components {
+  @media (--tablet-wide) {
+    .block-paragraph:not(.block-medium, .block-small, .block-align-center, .block-align-end) .paragraph:has(> .heading) {
+      column-gap: var(--spacing-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+
+      /* The heading spans the rows of the end column (0-height when unused) */
+      > .heading {
+        grid-column: 1;
+        grid-row: 1 / span 6;
+        margin-block-end: 0;
+      }
+
+      > :not(.heading) {
+        grid-column: 2;
+      }
+
+      > .text > :first-child {
+        margin-block-start: 0;
+      }
+    }
+  }
+}

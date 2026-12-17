@@ -1,0 +1,10 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/semantic/form.css */
+@layer tokens {
+  :root {
+    --form-border-radius: var(--radius-none);
+    --form-color-border: var(--color-border-control);
+    --form-color-border-hover: var(--color-text-hover);
+  }
+}

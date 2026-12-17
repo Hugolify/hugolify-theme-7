@@ -1,0 +1,67 @@
+/* theme/components/blocks/block-cta.css */
+/*
+ * Call to action, set apart from a paragraph:
+ *   - a thick accent rule opens the block (the hero surtitle rule, scaled up),
+ *     in --color-accent-context so it reads on every theme;
+ *   - the title at the size of a page title, from --tablet-wide;
+ *   - from --tablet-wide, the heading at the start and the buttons at the
+ *     end, bottom-aligned, like the buttons of a hero.
+ * Blocks aligned center or end keep the design system's stacked layout
+ * (the rule follows their alignment).
+ */
+@layer components {
+  .block-cta {
+    .heading {
+      &::before {
+        background-color: var(--color-accent-context);
+        block-size: 4px;
+        content: '';
+        display: block;
+        inline-size: 3rem;
+        margin-block-end: var(--spacing-md);
+      }
+
+      /* Page-title size where there is room only: on a phone it would run
+         over half a dozen lines */
+      > :is(h2, h3) {
+        @media (--tablet-wide) {
+          font-size: var(--font-size-heading-01);
+        }
+      }
+    }
+
+    &.block-align-center .heading::before {
+      margin-inline: auto;
+    }
+
+    &.block-align-end .heading::before {
+      margin-inline-start: auto;
+    }
+
+    @media (--tablet-wide) {
+      &:not(.block-align-center, .block-align-end) .block-content:has(> .heading > :is(h2, h3)):has(> .cta) {
+        column-gap: var(--spacing-xl);
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+
+        /* align-self, not align-items: the heading inherits align-items for
+           its own flex column, and "end" there would push it right */
+        > .heading {
+          align-self: end;
+          grid-column: 1;
+          margin-block-end: 0;
+        }
+
+        > .cta {
+          align-self: end;
+          grid-column: 2;
+          justify-content: flex-end;
+        }
+
+        > :not(.heading, .cta) {
+          grid-column: 1 / -1;
+        }
+      }
+    }
+  }
+}

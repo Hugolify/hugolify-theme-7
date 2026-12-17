@@ -1,0 +1,14 @@
+{
+  "badge": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    },
+    "fontWeight": {
+      "$value": "{fontWeight.extraBold}",
+      "$type": "fontWeight"
+    }
+  }
+}

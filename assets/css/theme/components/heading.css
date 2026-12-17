@@ -1,0 +1,78 @@
+/* theme/components/heading.css */
+/*
+ * Block heading on two columns from --tablet-wide, CSS only (the markup of
+ * blocks/heading.html is the core one: surtitle, title, text and CTAs are
+ * siblings):
+ *   start — surtitle above the title
+ *   end   — text above the CTAs
+ * Both stacks are aligned on their bottom: the last line of the title and the
+ * CTAs (or the text when there is no CTA) end on the same line.
+ *
+ * Named row lines do the stacking:
+ *   [a] 1fr  — free room on top, it takes whatever the taller side leaves
+ *   [b] auto — surtitle
+ *   [c] auto — title, down to [e]
+ *   [d] auto — CTAs
+ *   [e]
+ * The text spans [a] to [d], so its extra height goes to the flexible track
+ * [a], never between the surtitle and the title. A missing piece hands its
+ * rows over (:has below).
+ *
+ * Below --tablet-wide, in centered or end-aligned blocks, in the latest and
+ * selected blocks in list layout (the design system already sets heading and
+ * list side by side there) and in the call-to-action block (heading and
+ * buttons side by side, components/blocks/block-cta.css), the heading stays
+ * the stock stacked one.
+ */
+@layer components {
+  @media (--tablet-wide) {
+    .block:not(.block-align-center, .block-align-end, .block-cta, .block-latest.block-list, .block-selected.block-list)
+      :is(.heading, .heading > .container):has(> :is(h1, h2, h3)):has(> .text, > .cta) {
+      align-items: end;
+      column-gap: var(--spacing-xl);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: [a] 1fr [b] auto [c] auto [d] auto [e];
+
+      > .surtitle {
+        grid-column: 1;
+        grid-row: b / c;
+      }
+
+      /* Start, not end: the title stays against the surtitle. It still ends on
+         the last line, except a title shorter than the CTAs plus the row gap
+         (one line next to buttons), which ends a few pixels above them */
+      > :is(h1, h2, h3) {
+        align-self: start;
+        grid-column: 1;
+        grid-row: c / e;
+      }
+
+      > .text {
+        grid-column: 2;
+        grid-row: a / d;
+      }
+
+      > .cta {
+        grid-column: 2;
+        grid-row: d / e;
+      }
+
+      /* No surtitle: the title takes its rows */
+      &:not(:has(> .surtitle)) > :is(h1, h2, h3) {
+        align-self: end;
+        grid-row: a / e;
+      }
+
+      /* No CTA: the text goes down to the last line */
+      &:not(:has(> .cta)) > .text {
+        grid-row: a / e;
+      }
+
+      /* No text: the CTAs take its rows */
+      &:not(:has(> .text)) > .cta {
+        grid-row: a / e;
+      }
+    }
+  }
+}

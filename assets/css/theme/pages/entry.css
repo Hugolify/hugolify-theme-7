@@ -1,0 +1,60 @@
+/* theme/pages/entry.css */
+/*
+ * Single place and single person (body.page-places, body.page-persons).
+ *
+ * Hero: its height follows the content instead of the fixed hero height
+ * (25 to 30rem), which left the title and the contact card floating in an
+ * empty band; from --tablet the two columns end on the same line, like the
+ * block headings.
+ *
+ * Place: the address set off by a hairline on its start side, like the key
+ * figures of the datas block.
+ *
+ * Person: the list of places in the sidebar reads like the latest list, a
+ * label and rows between hairlines.
+ */
+@layer components {
+  /* Single entries only (main holds .container-single), not the listings */
+  :is(.page-places, .page-persons):has(main > .container-single) .hero {
+    --hero-height: auto;
+    --hero-min-height: 0;
+
+    @media (--tablet) {
+      .row {
+        align-items: end;
+      }
+    }
+  }
+
+  .page-places .hero .address {
+    border-inline-start: var(--border-width-sm) solid var(--color-border);
+    font-style: normal;
+    padding-inline-start: var(--spacing-md);
+
+    p {
+      margin-block: 0;
+    }
+  }
+
+  .page-persons aside.list {
+    > p:first-child {
+      color: var(--color-accent-context);
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-extra-bold);
+      letter-spacing: 0.12em;
+      margin-block-end: var(--spacing-sm);
+      text-transform: uppercase;
+    }
+
+    ul {
+      border-block-end: var(--border-width-sm) solid var(--color-border);
+    }
+
+    li {
+      align-items: center;
+      border-block-start: var(--border-width-sm) solid var(--color-border);
+      margin-block: 0;
+      padding-block: var(--spacing-xs);
+    }
+  }
+}

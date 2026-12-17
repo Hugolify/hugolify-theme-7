@@ -1,0 +1,12 @@
+{
+  "press": {
+    "badge": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    }
+  }
+}

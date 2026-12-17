@@ -1,0 +1,42 @@
+/* theme/layouts/header.css */
+/*
+ * White header with a hairline under it, kept at --header-height. Menu
+ * links small and bold, accent on hover; a highlighted item (is_highlighted in
+ * the menu data) is an outlined square button.
+ */
+@layer layouts {
+  header[role="banner"] {
+    /* Compact buttons (menu toggle, highlighted item): the header must stay
+       at --header-height (84px), the distance the design system slides it
+       up when scrolling down; the theme's 1rem button padding made it 93px
+       and left its bottom showing */
+    --btn-padding-block: 0.75rem;
+    /* The hairline is an inset shadow, so it adds nothing to the height;
+       the same line when sticky, instead of a shadow */
+    --header-shadow: inset 0 calc(var(--border-width-sm) * -1) 0 0 var(--header-color-border);
+
+    box-shadow: var(--header-shadow);
+
+    .main-menu {
+      --nav-color-text: var(--color-text-hover);
+      --nav-color-text-active: var(--color-text);
+      --nav-color-text-hover: var(--color-accent-context);
+      --nav-font-size: var(--font-size-fluid-sm);
+
+      .nav a {
+        font-weight: var(--font-weight-bold);
+      }
+
+      .nav-item-highlighted .btn {
+        --btn-color-background: transparent;
+        --btn-color-background-hover: var(--color-brand);
+        --btn-color-border: var(--color-border-control);
+        --btn-color-border-hover: var(--color-brand);
+        --btn-color-text: var(--color-text);
+        --btn-color-text-hover: var(--color-on-brand);
+
+        font-weight: var(--font-weight-extra-bold);
+      }
+    }
+  }
+}

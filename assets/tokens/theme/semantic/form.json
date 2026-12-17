@@ -1,0 +1,22 @@
+{
+  "form": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    },
+    "color": {
+      "border": {
+        "default": {
+          "$value": "{color.border.control}",
+          "$type": "color"
+        },
+        "hover": {
+          "$value": "{color.text.hover}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

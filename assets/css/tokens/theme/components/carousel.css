@@ -1,0 +1,9 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/carousel.css */
+@layer tokens {
+  :root {
+    --carousel-arrow-border-radius: var(--radius-none);
+    --carousel-pagination-border-radius: var(--radius-none);
+  }
+}

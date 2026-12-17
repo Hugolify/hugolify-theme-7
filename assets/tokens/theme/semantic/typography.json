@@ -1,0 +1,47 @@
+{
+  "fontFamily": {
+    "sans": {
+      "$value": "'DM Sans', Arial, sans-serif",
+      "$type": "fontFamily"
+    },
+    "heading": {
+      "$value": "'Manrope', Arial, sans-serif",
+      "$type": "fontFamily"
+    }
+  },
+  "fontSize": {
+    "heading": {
+      "01": {
+        "$value": "{fontSize.fluid.2xl}",
+        "$type": "dimension"
+      },
+      "02": {
+        "$value": "{fontSize.fluid.xl}",
+        "$type": "dimension"
+      },
+      "03": {
+        "$value": "{fontSize.fluid.lg}",
+        "$type": "dimension"
+      }
+    }
+  },
+  "fontWeight": {
+    "control": {
+      "$value": "{fontWeight.extraBold}",
+      "$type": "fontWeight"
+    }
+  },
+  "letterSpacing": {
+    "heading": {
+      "$value": "-0.04em",
+      "$type": "dimension"
+    }
+  },
+  "maxWidth": {
+    "heading": {
+      "$value": "40ch",
+      "$type": "dimension",
+      "$description": "Headings wrap earlier: Manrope at heading sizes reads better on short lines."
+    }
+  }
+}

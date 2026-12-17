@@ -1,0 +1,23 @@
+{
+  "footer": {
+    "color": {
+      "background": {
+        "$value": "{color.dark.default}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "oklch(100% 0 0 / 0.14)",
+        "$type": "color"
+      },
+      "text": {
+        "$value": "{color.onDarkSoft}",
+        "$type": "color"
+      },
+      "textMuted": {
+        "$value": "{color.onDarkMuted}",
+        "$type": "color",
+        "$description": "Column titles, description and bottom line: solid, not an alpha of the text."
+      }
+    }
+  }
+}

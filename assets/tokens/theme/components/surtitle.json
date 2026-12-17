@@ -1,0 +1,22 @@
+{
+  "surtitle": {
+    "color": {
+      "text": {
+        "$value": "{color.accent.default}",
+        "$type": "color"
+      }
+    },
+    "fontSize": {
+      "$value": "0.75rem",
+      "$type": "dimension"
+    },
+    "fontWeight": {
+      "$value": "{fontWeight.extraBold}",
+      "$type": "fontWeight"
+    },
+    "letterSpacing": {
+      "$value": "0.15em",
+      "$type": "dimension"
+    }
+  }
+}

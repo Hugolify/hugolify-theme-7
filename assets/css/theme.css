@@ -1,0 +1,43 @@
+/* theme.css */
+/*
+ * Theme 7 for hugolify-theme-design-system.
+ *
+ * The design system imports "theme.css" last in its own css/main.css and ships
+ * an empty file under that name; this module is declared before it in
+ * module.yaml, so this file shadows that placeholder. Same story for the
+ * generated tokens/theme.css.
+ *
+ * What lives here: only what the tokens cannot say. Every design decision
+ * sits in assets/tokens/theme/ and reaches the CSS as a custom property.
+ */
+
+/* Base */
+@import './theme/base/code.css';
+@import './theme/base/fonts.css';
+
+/* Layouts */
+@import './theme/layouts/footer.css';
+@import './theme/layouts/header.css';
+@import './theme/layouts/main.css';
+
+/* Components */
+@import './theme/components/comparison.css';
+@import './theme/components/contact-card.css';
+@import './theme/components/cta.css';
+@import './theme/components/details.css';
+@import './theme/components/heading.css';
+@import './theme/components/hero.css';
+@import './theme/components/item.css';
+@import './theme/components/quote.css';
+@import './theme/components/themes.css';
+
+/* Blocks */
+@import './theme/components/blocks/block-cta.css';
+@import './theme/components/blocks/block-datas.css';
+@import './theme/components/blocks/block-latest.css';
+@import './theme/components/blocks/block-paragraph.css';
+@import './theme/components/blocks/block-paragraph-list.css';
+@import './theme/components/blocks/block-timeline.css';
+
+/* Pages */
+@import './theme/pages/entry.css';

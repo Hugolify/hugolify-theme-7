@@ -1,0 +1,9 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/badge.css */
+@layer tokens {
+  :root {
+    --badge-border-radius: var(--radius-none);
+    --badge-font-weight: var(--font-weight-extra-bold);
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "name": "hugolify-theme-7",
+  "version": "1.0.0",
+  "homepage": "https://www.hugolify.io",
+  "repository": "https://github.com/hugolify/hugolify-theme-7",
+  "bugs": {
+    "url": "https://github.com/hugolify/hugolify-theme-7/issues"
+  },
+  "author": {
+    "email": "sebousan@gmail.com",
+    "name": "Sébastien Moulène",
+    "url": "https://www.sebastienmoulene.com/"
+  },
+  "keywords": [
+    "hugolify",
+    "hugo",
+    "hugo-theme",
+    "design-system",
+    "design-tokens"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node style-dictionary.config.js"
+  },
+  "devDependencies": {
+    "@hugolify/prettier-config": "^0.3.1",
+    "@uncinq/component-tokens": "^1.16.0",
+    "@uncinq/design-tokens": "^1.11.0",
+    "style-dictionary": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@uncinq/component-tokens": "^1.16.0",
+    "@uncinq/css-base": "^1.15.0",
+    "@uncinq/css-components": "^1.33.0",
+    "@uncinq/design-tokens": "^1.11.0"
+  }
+}

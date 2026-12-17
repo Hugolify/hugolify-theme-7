@@ -1,0 +1,9 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/reference.css */
+@layer tokens {
+  :root {
+    --reference-border-radius: var(--radius-none);
+    --reference-color-background: var(--color-background-muted);
+  }
+}

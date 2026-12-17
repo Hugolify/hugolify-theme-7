@@ -1,0 +1,20 @@
+{
+  "carousel": {
+    "arrow": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "pagination": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    }
+  }
+}

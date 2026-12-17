@@ -1,0 +1,15 @@
+/* theme/components/blocks/block-paragraph-list.css */
+/*
+ * Paragraph list: each paragraph opens on a hairline, like the rows of the
+ * latest list, with a bit of air under it.
+ */
+@layer components {
+  .block-paragraph-list .items > .paragraph {
+    border-block-start: var(--border-width-sm) solid var(--color-border);
+    padding-block-start: var(--spacing-md);
+
+    .heading {
+      gap: var(--spacing-2xs);
+    }
+  }
+}

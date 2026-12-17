@@ -1,0 +1,13 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/comparison.css */
+@layer tokens {
+  :root {
+    --comparison-badge-color-background: var(--color-accent);
+    --comparison-badge-color-text: var(--color-on-accent);
+    --comparison-item-box-shadow-highlighted: none;
+    --comparison-item-color-background: var(--color-background-surface);
+    --comparison-item-color-background-highlighted: var(--color-background-surface);
+    --comparison-item-padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  }
+}

@@ -1,0 +1,61 @@
+/* theme/components/cta.css */
+/*
+ * CTA rendered as a link (`link: true`): a "ghost" link, bold, underlined
+ * by a rule with some air, and an arrow. The rule
+ * darkens and the arrow moves on hover. The arrow is hidden from assistive
+ * technologies with the alt text of `content`.
+ */
+@layer components {
+  /* CTA groups (hero, headings, paragraphs, editorial...): 10px between two
+     square buttons was too tight. 20px between buttons, 30px when a link
+     sits in the group, a link having no box to mark its edge. The row gap
+     stays at 10px when they wrap. */
+  .cta {
+    column-gap: var(--spacing-sm);
+
+    &:has(> a:not(.btn)) {
+      column-gap: var(--spacing-md);
+    }
+  }
+
+  .cta > a:not(.btn) {
+    align-items: center;
+    border-block-end: var(--border-width-sm) solid var(--color-border-control);
+    color: var(--color-text);
+    display: inline-flex;
+    font-size: var(--font-size-fluid-sm);
+    font-weight: var(--font-weight-extra-bold);
+    gap: var(--spacing-xs);
+    padding-block-end: var(--spacing-2xs);
+    text-decoration: none;
+
+    &::after {
+      color: var(--color-accent-context);
+      content: '→' / '';
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: var(--transition-transform);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: var(--transition-color);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-color: currentColor;
+
+        &::after {
+          transform: translateX(0.25rem);
+        }
+      }
+    }
+  }
+
+  /* Dark, accent and neutral blocks: a rule from the text colour (the arrow
+     already follows --color-accent-context) */
+  :is(.block-black, .block-dark, .hero-black, .hero-dark, .block-accent, .block-neutral, .hero-accent, .hero-neutral) .cta > a:not(.btn) {
+    border-color: oklch(from currentColor l c h / 0.5);
+  }
+}

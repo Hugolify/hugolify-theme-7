@@ -1,0 +1,13 @@
+{
+  "block-editorial": {
+    "full": {
+      "padding": {
+        "block": {
+          "$value": "var(--block-padding-block)",
+          "$type": "dimension",
+          "$description": "Full-width editorial keeps the vertical padding of the other blocks (0 in the design system)"
+        }
+      }
+    }
+  }
+}

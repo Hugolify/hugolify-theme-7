@@ -1,0 +1,11 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/footer.css */
+@layer tokens {
+  :root {
+    --footer-color-background: var(--color-dark);
+    --footer-color-border: oklch(100% 0 0 / 0.14);
+    --footer-color-text: var(--color-on-dark-soft);
+    --footer-color-text-muted: var(--color-on-dark-muted);
+  }
+}

@@ -1,0 +1,60 @@
+/* theme/layouts/footer.css */
+/*
+ * Dark footer: small uppercase column titles, bottom line separated by a
+ * hairline. Solid muted colour instead of the alpha one of the design system,
+ * so contrast does not depend on blending.
+ *
+ * Top grid from --tablet-wide: the brand takes 1.5 share, every other column
+ * (information, navs) one share each, whatever their number. The information
+ * column then starts right after the brand instead of mid-page, and the navs
+ * get the room left on the right.
+ */
+@layer layouts {
+  footer[role="contentinfo"] {
+    --color-link-hover: var(--color-white);
+    --color-text-muted: var(--footer-color-text-muted);
+    --focus-color-outline: var(--color-accent-on-dark);
+
+    font-size: var(--font-size-fluid-sm);
+
+    .top {
+      @media (--tablet-wide) {
+        .grid {
+          grid-auto-columns: minmax(0, 1fr);
+          grid-auto-flow: column;
+          grid-template-columns: minmax(0, 1.5fr);
+
+          > * {
+            grid-column: auto;
+          }
+        }
+      }
+    }
+
+    .footer-title,
+    .nav-title {
+      --nav-title-font-size: 0.75rem;
+      --nav-title-font-weight: var(--font-weight-extra-bold);
+
+      color: var(--color-text-muted);
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-extra-bold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .brand .description {
+      color: var(--color-text-muted);
+      max-width: 36ch;
+    }
+
+    .bottom {
+      font-size: 0.75rem;
+
+      > .container {
+        border-block-start: var(--border-width-sm) solid var(--footer-color-border);
+        padding-block-start: var(--spacing-md);
+      }
+    }
+  }
+}

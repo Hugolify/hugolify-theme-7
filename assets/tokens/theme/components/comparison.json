@@ -1,0 +1,40 @@
+{
+  "comparison": {
+    "badge": {
+      "color": {
+        "background": {
+          "$value": "{color.accent.default}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.onAccent}",
+          "$type": "color"
+        }
+      }
+    },
+    "item": {
+      "boxShadow": {
+        "highlighted": {
+          "$value": "none",
+          "$type": "shadow"
+        }
+      },
+      "color": {
+        "background": {
+          "default": {
+            "$value": "{color.background.surface}",
+            "$type": "color"
+          },
+          "highlighted": {
+            "$value": "{color.background.surface}",
+            "$type": "color"
+          }
+        }
+      },
+      "padding": {
+        "$value": "clamp(1.25rem, 1rem + 0.8vw, 1.75rem)",
+        "$type": "dimension"
+      }
+    }
+  }
+}

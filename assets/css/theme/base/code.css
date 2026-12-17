@@ -1,0 +1,11 @@
+/* theme/base/code.css */
+/*
+ * Code blocks square like every surface: css-base rounds <pre> with
+ * --radius-md directly, no token to set (inline code reads --code-border-radius,
+ * set in the tokens).
+ */
+@layer base {
+  pre {
+    border-radius: 0;
+  }
+}

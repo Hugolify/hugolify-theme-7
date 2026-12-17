@@ -1,0 +1,137 @@
+/* theme/components/quote.css */
+/*
+ * Quote: Manrope has no italic, so no faux italic: upright semi-bold text,
+ * heading letter-spacing, and a large accent opening mark above it.
+ * The quote block reads as a statement (big, aligned to the start); the
+ * testimonials are white square cards, text aligned to the start too.
+ */
+@layer components {
+  .quote {
+    --quote-font-style: normal;
+    --quote-font-weight: var(--font-weight-semibold);
+    --quote-line-height: var(--line-height-heading);
+
+    blockquote {
+      letter-spacing: -0.02em;
+
+      /* The glyph sits in the top half of its box: the box is cut to it */
+      &::before {
+        block-size: 0.5em;
+        color: var(--surtitle-color-text, var(--color-accent-context));
+        content: '“' / '';
+        display: block;
+        font-size: 2.5em;
+        line-height: 1;
+        margin-block-end: var(--spacing-xs);
+      }
+    }
+  }
+
+  .block-quote .quote {
+    --quote-font-size: var(--font-size-fluid-xl);
+    --quote-gap: var(--spacing-lg);
+
+    blockquote {
+      letter-spacing: var(--letter-spacing-heading);
+      text-align: start;
+    }
+
+    figcaption {
+      justify-content: flex-start;
+      text-align: start;
+    }
+  }
+
+  /* The author block (figcaption > div) is centred by the design system */
+  :is(.block-quote, .block-testimonials) .quote figcaption :is(div, cite) {
+    text-align: start;
+  }
+
+  .block-testimonials {
+    /* Wider slides in the carousel, so the quote keeps its large size
+       (the design system switches to a compact one under 25rem) */
+    .testimonials.scrollsnap {
+      --items-carousel-min-width: clamp(18rem, 36vw, 34rem);
+    }
+
+    .quote {
+      --quote-border-radius: 0;
+      --quote-border-style: solid;
+      --quote-border-width: var(--border-width-sm);
+      /* The author's role: the muted text of the context, raised on accent
+         and neutral by components/themes.css (the design system's 70% of the
+         quote colour falls under 4.5:1 on their card veil) */
+      --quote-author-color-text: var(--color-text-muted);
+      /* White card, or the card veil of a themed block (white on light ones) */
+      --quote-color-background: var(--theme-card-color-background, var(--color-white));
+      --quote-color-border: var(--color-border);
+
+      blockquote p {
+        margin-inline: 0;
+      }
+
+      blockquote {
+        text-align: start;
+      }
+
+      figcaption {
+        border-block-start: var(--border-width-sm) solid var(--color-border);
+        justify-content: flex-start;
+        padding-block-start: var(--spacing-md);
+      }
+    }
+
+    /* Full-width block: the carousel buttons keep the page gutter */
+    &.block-full .scrollsnap-nav {
+      padding-inline: var(--gutter);
+    }
+  }
+
+  /* List layout: no cards, one row per testimonial between hairlines, the
+     author at the start and the quote at the end, on the columns of the
+     two-column block heading above (from --tablet-wide) */
+  .block-testimonials.block-list {
+    ol {
+      border-block-end: var(--border-width-sm) solid var(--color-border);
+      row-gap: 0;
+
+      /* Rows span the block, like the heading above them */
+      > li {
+        max-width: none;
+      }
+    }
+
+    .quote {
+      --quote-border-width: 0;
+      --quote-color-background: transparent;
+      --quote-font-size: var(--font-size-fluid-md);
+      --quote-padding: var(--spacing-lg) 0;
+
+      border-block-start: var(--border-width-sm) solid var(--color-border);
+
+      /* The cards push the author down (margin auto): not in a row */
+      figcaption {
+        border-block-start: 0;
+        margin-block-start: 0;
+        padding-block-start: 0;
+      }
+
+      @media (--tablet-wide) {
+        align-items: start;
+        column-gap: var(--spacing-xl);
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        row-gap: var(--spacing-xs);
+
+        > * {
+          grid-column: 2;
+        }
+
+        figcaption {
+          grid-column: 1;
+          grid-row: 1 / span 2;
+        }
+      }
+    }
+  }
+}

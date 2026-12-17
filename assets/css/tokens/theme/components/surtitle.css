@@ -1,0 +1,11 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/surtitle.css */
+@layer tokens {
+  :root {
+    --surtitle-color-text: var(--color-accent);
+    --surtitle-font-size: 0.75rem;
+    --surtitle-font-weight: var(--font-weight-extra-bold);
+    --surtitle-letter-spacing: 0.15em;
+  }
+}

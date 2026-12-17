@@ -1,0 +1,24 @@
+/* theme.css: barrel, do not edit */
+
+/* theme */
+@import "./theme/components/badge.css";
+@import "./theme/components/block-editorial.css";
+@import "./theme/components/button.css";
+@import "./theme/components/carousel.css";
+@import "./theme/components/code.css";
+@import "./theme/components/comparison.css";
+@import "./theme/components/details.css";
+@import "./theme/components/dropdown.css";
+@import "./theme/components/footer.css";
+@import "./theme/components/header.css";
+@import "./theme/components/item.css";
+@import "./theme/components/pagination.css";
+@import "./theme/components/press.css";
+@import "./theme/components/reference.css";
+@import "./theme/components/surtitle.css";
+@import "./theme/semantic/color.css";
+@import "./theme/semantic/focus.css";
+@import "./theme/semantic/form.css";
+@import "./theme/semantic/radius.css";
+@import "./theme/semantic/shadow.css";
+@import "./theme/semantic/typography.css";

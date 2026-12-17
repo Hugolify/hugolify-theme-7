@@ -1,0 +1,11 @@
+{
+  "color": {
+    "accent": {
+      "context": {
+        "$value": "{color.accent.default}",
+        "$type": "color",
+        "$description": "The accent the theme's own rules use (hovers, arrows, rules, markers): remapped on themed blocks by components/themes.css, where --color-accent itself stays for the design system's components."
+      }
+    }
+  }
+}

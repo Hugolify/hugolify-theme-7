@@ -1,0 +1,11 @@
+/* theme/layouts/main.css */
+/*
+ * A single entry with nothing in its body (a place with an address only):
+ * main would still open the section padding above and below an empty grid,
+ * a blank band between the hero and the breadcrumb.
+ */
+@layer layouts {
+  main:has(> .container-single):not(:has(> .container-single .grid > :not(.content), > .container-single .content *, > :not(.container-single, script))) {
+    padding-block: 0;
+  }
+}

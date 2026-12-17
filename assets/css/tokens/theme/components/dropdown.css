@@ -1,0 +1,9 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/dropdown.css */
+@layer tokens {
+  :root {
+    --dropdown-item-border-radius: var(--radius-none);
+    --dropdown-shadow: none;
+  }
+}

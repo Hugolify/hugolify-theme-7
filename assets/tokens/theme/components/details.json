@@ -1,0 +1,14 @@
+{
+  "details": {
+    "boxShadow": {
+      "default": {
+        "$value": "none",
+        "$type": "shadow"
+      },
+      "hover": {
+        "$value": "none",
+        "$type": "shadow"
+      }
+    }
+  }
+}

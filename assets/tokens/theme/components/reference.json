@@ -1,0 +1,16 @@
+{
+  "reference": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    },
+    "color": {
+      "background": {
+        "$value": "{color.background.muted}",
+        "$type": "color"
+      }
+    }
+  }
+}

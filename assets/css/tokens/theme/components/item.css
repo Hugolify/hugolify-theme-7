@@ -1,0 +1,17 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/item.css */
+@layer tokens {
+  :root {
+    --item-border-radius: var(--radius-none);
+    --item-color-background: var(--color-background-surface);
+    --item-color-border: var(--color-border);
+    --item-media-border-radius: var(--radius-none);
+    --item-padding-inline: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+    --item-padding-block-start: clamp(1.75rem, 1.3rem + 1.4vw, 2.625rem);
+    --item-padding-block-end: clamp(1.75rem, 1.3rem + 1.4vw, 2.625rem);
+    --item-shadow: none;
+    --item-shadow-hover: none;
+    --item-title-font-size: var(--font-size-fluid-lg);
+  }
+}

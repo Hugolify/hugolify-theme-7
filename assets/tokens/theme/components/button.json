@@ -1,0 +1,28 @@
+{
+  "btn": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    },
+    "fontSize": {
+      "$value": "{fontSize.fluid.xs}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.md}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "inline": {
+        "$value": "1.25rem",
+        "$type": "dimension"
+      },
+      "block": {
+        "$value": "1rem",
+        "$type": "dimension"
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+/* Do not edit directly, this file was auto-generated. */
+
+/* theme/components/button.css */
+@layer tokens {
+  :root {
+    --btn-border-radius: var(--radius-none);
+    --btn-font-size: var(--font-size-fluid-xs);
+    --btn-gap: var(--spacing-md);
+    --btn-padding-inline: 1.25rem;
+    --btn-padding-block: 1rem;
+  }
+}

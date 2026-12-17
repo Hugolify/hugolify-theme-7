@@ -1,0 +1,58 @@
+{
+  "item": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    },
+    "color": {
+      "background": {
+        "$value": "{color.background.surface}",
+        "$type": "color"
+      },
+      "border": {
+        "$value": "{color.border.default}",
+        "$type": "color"
+      }
+    },
+    "media": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    },
+    "padding": {
+      "inline": {
+        "$value": "clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem)",
+        "$type": "dimension"
+      },
+      "blockStart": {
+        "$value": "clamp(1.75rem, 1.3rem + 1.4vw, 2.625rem)",
+        "$type": "dimension"
+      },
+      "blockEnd": {
+        "$value": "clamp(1.75rem, 1.3rem + 1.4vw, 2.625rem)",
+        "$type": "dimension"
+      }
+    },
+    "shadow": {
+      "default": {
+        "$value": "none",
+        "$type": "shadow"
+      },
+      "hover": {
+        "$value": "none",
+        "$type": "shadow"
+      }
+    },
+    "title": {
+      "fontSize": {
+        "$value": "{fontSize.fluid.lg}",
+        "$type": "dimension"
+      }
+    }
+  }
+}

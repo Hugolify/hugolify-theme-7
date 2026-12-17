@@ -1,0 +1,16 @@
+{
+  "dropdown": {
+    "shadow": {
+      "$value": "none",
+      "$type": "shadow"
+    },
+    "item": {
+      "border": {
+        "radius": {
+          "$value": "{radius.none}",
+          "$type": "dimension"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "code": {
+    "border": {
+      "radius": {
+        "$value": "{radius.none}",
+        "$type": "dimension"
+      }
+    }
+  }
+}

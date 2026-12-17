@@ -1,0 +1,19 @@
+/* theme/components/hero.css */
+/*
+ * Hero surtitle with a short rule before it (eyebrow).
+ */
+@layer components {
+  .hero .surtitle {
+    align-items: center;
+    display: inline-flex;
+    gap: var(--spacing-xs);
+
+    &::before {
+      background-color: currentColor;
+      block-size: 2px;
+      content: '';
+      flex: none;
+      inline-size: 1.5rem;
+    }
+  }
+}

@@ -1,0 +1,36 @@
+/* theme/components/comparison.css */
+/*
+ * Comparison: the items are cards (white, hairline, square, no shadow). The
+ * highlighted one stands out without elevation: a darker border and an
+ * accent rule on top, plus the square accent badge (white text, 5.9:1).
+ * On themed blocks the rule and the badge follow the accent of the theme
+ * (components/themes.css remaps --color-accent there).
+ */
+@layer components {
+  .comparison {
+    /* The rule is an inset shadow, not a thicker border, so the content of
+       the highlighted item stays level with its neighbours */
+    &.item-highlighted {
+      --item-color-border: var(--color-heading);
+      --item-shadow: inset 0 3px 0 0 var(--color-accent-context);
+    }
+
+    .badge {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+  }
+
+  /* Badge on dark: light accent, dark text */
+  :is(.block-black, .block-dark) .comparison .badge {
+    --badge-color-background: var(--color-accent-on-dark);
+    --badge-color-text: var(--color-dark);
+  }
+
+  /* Badge on accent and neutral: inverted, the text colour of the theme
+     as background and the block colour as text */
+  :is(.block-accent, .block-neutral) .comparison .badge {
+    --badge-color-background: var(--color-text);
+    --badge-color-text: var(--block-color-background);
+  }
+}

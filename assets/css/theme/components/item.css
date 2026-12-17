@@ -1,0 +1,42 @@
+/* theme/components/item.css */
+/*
+ * Cards: white surface, hairline border, no radius nor shadow.
+ * The border darkens on hover instead of a shadow.
+ */
+@layer components {
+  .item {
+    --surtitle-color-text: var(--color-text-muted);
+    --surtitle-margin-block-end: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: border-color var(--duration-normal) var(--easing);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      &:has(a.content):hover {
+        --item-color-border: oklch(from var(--color-text) l c h / 0.5);
+      }
+    }
+
+    .title {
+      letter-spacing: -0.035em;
+    }
+
+    /* The date (.metas) shares the content inset, and the content follows it
+       closely instead of opening a second block padding */
+    .metas {
+      --item-metas-padding-inline: var(--item-padding-inline);
+      --item-metas-padding-block-start: var(--item-padding-block-start);
+    }
+
+    &:has(.metas) .content {
+      padding-block-start: var(--spacing-xs);
+    }
+
+    /* Place and category of a job (hugolify-theme-jobs-places and
+       -categories) read as metas, at the size of the date of a post */
+    :is(.job-places, .job-categories) {
+      font-size: var(--metas-font-size);
+    }
+  }
+}

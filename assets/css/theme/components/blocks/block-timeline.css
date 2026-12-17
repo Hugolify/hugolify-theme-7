@@ -1,0 +1,78 @@
+/* theme/components/blocks/block-timeline.css */
+/*
+ * Timeline, livelier than the stock vertical list:
+ *   - the step label (surtitle, a year most of the time) becomes the key
+ *     element: large Manrope figures in the accent, like the datas values;
+ *   - markers are small accent squares on a hairline, no numbers (the label
+ *     already says where we are);
+ *   - on themed blocks both follow --color-accent-context (light accent on
+ *     dark, dark accent on highlight and light, text colour on accent and
+ *     neutral);
+ *   - from --tablet-wide the steps run horizontally, the line on top, one
+ *     column per step, so the block fills its width instead of leaving the
+ *     right half empty.
+ */
+@layer components {
+  .block-timeline .timeline {
+    --timeline-connector-color: var(--color-border);
+    --timeline-connector-width: var(--border-width-sm);
+    --timeline-gap: var(--spacing-lg);
+    --timeline-marker-color-background: var(--color-accent-context);
+    --timeline-marker-size: 0.75rem;
+    --timeline-step-gap: var(--spacing-md);
+
+    li::before {
+      border-radius: 0;
+      content: '';
+      inset-block-start: 0.375em;
+    }
+
+    .surtitle {
+      color: var(--color-accent-context);
+      font-family: var(--font-family-heading);
+      font-size: var(--font-size-fluid-xl);
+      font-weight: var(--font-weight-heading);
+      letter-spacing: var(--letter-spacing-heading);
+      line-height: 1;
+      margin-block-end: var(--spacing-sm);
+      text-transform: none;
+    }
+
+    .title {
+      font-family: var(--font-family-heading);
+      font-size: var(--font-size-fluid-lg);
+      letter-spacing: -0.035em;
+      line-height: var(--line-height-heading);
+    }
+
+    .text {
+      color: var(--color-text-muted);
+    }
+
+    @media (--tablet-wide) {
+      --timeline-gap: var(--spacing-xl);
+
+      display: grid;
+      gap: var(--timeline-gap);
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+
+      /* Horizontal connector, through the middle of the markers */
+      &::before {
+        block-size: var(--timeline-connector-width);
+        inline-size: auto;
+        inset-block: calc(var(--timeline-marker-size) / 2) auto;
+        inset-inline: 0;
+      }
+
+      li {
+        padding-block-start: calc(var(--timeline-marker-size) + var(--spacing-lg));
+        padding-inline-start: 0;
+      }
+
+      li::before {
+        inset-block-start: 0;
+      }
+    }
+  }
+}
